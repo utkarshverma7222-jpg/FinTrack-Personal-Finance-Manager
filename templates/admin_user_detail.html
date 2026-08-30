@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}User Details{% endblock %}
+
+{% block content %}
+
+<div class="header-container">
+    <h2>{{ username }} - Complete Details</h2>
+
+    <a href="{{ url_for('admin_users') }}" class="btn">
+        Back to Users
+    </a>
+</div>
+
+
+<!-- ================= USER SUMMARY ================= -->
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Income</h3>
+        <p>
+            {{ currency }}{{ "%.2f"|format(totals.income) }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Expenses</h3>
+        <p>
+            {{ currency }}{{ "%.2f"|format(totals.expenses) }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Savings</h3>
+        <p>
+            {{ currency }}{{ "%.2f"|format(totals.savings) }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Balance</h3>
+        <p>
+            {{ currency }}{{ "%.2f"|format(totals.balance) }}
+        </p>
+    </div>
+
+</div>
+
+
+<!-- ================= CATEGORY BREAKDOWN ================= -->
+
+<div class="transaction-history">
+
+    <h3>Expense by Category</h3>
+
+    {% if category_expenses %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Total Expense</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for category, amount in category_expenses.items() %}
+
+            <tr>
+                <td>{{ category }}</td>
+
+                <td>
+                    {{ currency }}{{ "%.2f"|format(amount) }}
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p>No expense data available.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= COMPLETE TRANSACTIONS ================= -->
+
+<div class="transaction-history">
+
+    <h3>Complete Transaction History</h3>
+
+    {% if transactions %}
+
+    <div style="overflow-x: auto;">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Details</th>
+                    <th>Amount</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for transaction in transactions %}
+
+                <tr>
+
+                    <td>
+                        {{ transaction[1] }}
+                    </td>
+
+                    <td>
+                        {{ transaction[2] }}
+                    </td>
+
+                    <td>
+                        {{ transaction[3] }}
+                    </td>
+
+                    <td>
+
+                        {% if transaction[3] == "Other" %}
+
+                            {{ transaction[4] or "No details provided" }}
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ currency }}{{ "%.2f"|format(transaction[5]) }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No transactions found for this user.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= LOGIN HISTORY ================= -->
+
+<div class="transaction-history">
+
+    <h3>Login History</h3>
+
+    {% if login_history %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Login Date & Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for login in login_history %}
+
+            <tr>
+                <td>
+                    {{ login[0].strftime("%d %B %Y, %I:%M %p") }}
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p>No login history found.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

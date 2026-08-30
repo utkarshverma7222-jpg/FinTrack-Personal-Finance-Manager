@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="header-container">
+    <h2>Welcome, {{ session['username'] }}!</h2>
+    <a href="{{ url_for('profile') }}" class="btn profile-btn">My Profile</a>
+</div>
+
+
+<!-- ================= STATS ================= -->
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Income</h3>
+        <p>
+            {{ currency }}{{ "%.2f"|format(income) }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Expenses</h3>
+        <p>
+            {{ currency }}{{ "%.2f"|format(expenses) }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Savings</h3>
+        <p class="{% if savings < 0 %}negative{% else %}positive{% endif %}">
+            {{ currency }}{{ "%.2f"|format(savings) }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Outstanding</h3>
+        <p class="{% if outstanding < 0 %}negative{% else %}positive{% endif %}">
+            {{ currency }}{{ "%.2f"|format(outstanding) }}
+        </p>
+    </div>
+
+</div>
+
+
+<!-- ================= BALANCE ================= -->
+
+<div class="balance-container">
+
+    <div class="stat-card balance-card">
+
+        <h3>Balance</h3>
+
+        <p class="{% if balance < 0 %}negative{% else %}positive{% endif %}">
+            {{ currency }}{{ "%.2f"|format(balance) }}
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= GRAPH ================= -->
+
+<div class="graph-container">
+
+    {% if graph_path %}
+
+        <img
+            src="{{ url_for('static', filename=graph_path.replace('static/', '')) }}?v={{ config['VERSION'] }}"
+            alt="Financial Graph"
+        >
+
+    {% else %}
+
+        <p class="no-data">
+            No financial data available for this period
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= BUTTONS ================= -->
+
+<div class="dashboard-buttons">
+
+    <a href="{{ url_for('add_expense') }}" class="btn">
+        Add Expense/Income
+    </a>
+
+    <a href="{{ url_for('statistics') }}" class="btn">
+        Get Statistics
+    </a>
+
+    <a href="{{ url_for('history') }}" class="btn">
+        View Complete History
+    </a>
+
+</div>
+
+
+<!-- ================= RECENT TRANSACTIONS ================= -->
+
+<div class="transaction-history">
+
+    <h3>Recent Transactions</h3>
+
+    {% if recent_transactions %}
+
+    <div style="overflow-x: auto;">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Details</th>
+                    <th>Amount</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for transaction in recent_transactions %}
+
+                <tr>
+
+                    <!-- Date -->
+                    <td>
+                        {{ transaction[1] }}
+                    </td>
+
+                    <!-- Type -->
+                    <td>
+                        {{ transaction[2] }}
+                    </td>
+
+                    <!-- Category -->
+                    <td>
+                        {{ transaction[3] }}
+                    </td>
+
+                    <!-- Other Details -->
+                    <td>
+
+                        {% if transaction[3] == 'Other' %}
+
+                            {{ transaction[4] or 'No details' }}
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- Amount -->
+                    <td>
+                        {{ currency }}{{ "%.2f"|format(transaction[5]) }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p class="no-data">
+            No transactions found.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= FINANCIAL ADVICE ================= -->
+
+{% if advice %}
+
+<div class="advice">
+
+    <h3>Financial Advice</h3>
+
+    <ul>
+
+        {% for item in advice %}
+
+            <li>{{ item }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

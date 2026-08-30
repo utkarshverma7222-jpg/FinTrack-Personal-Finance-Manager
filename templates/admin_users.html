@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}All Users{% endblock %}
+
+{% block content %}
+
+<div class="header-container">
+    <h2>All Users</h2>
+
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+</div>
+
+<div class="transaction-history">
+
+    {% if users %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Total Logins</th>
+                <th>Last Login</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for user in users %}
+
+            <tr>
+
+                <td>
+                    {{ user[1] }}
+                </td>
+
+                <td>
+                    {{ user[2] }}
+                </td>
+
+                <td>
+                    {% if user[3] %}
+                        {{ user[3].strftime("%d %B %Y, %I:%M %p") }}
+                    {% else %}
+                        Never
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a
+                        href="{{ url_for('admin_user_detail', user_id=user[0]) }}"
+                        class="btn"
+                    >
+                        View Details
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p>No users found.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

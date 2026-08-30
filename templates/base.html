@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker | {% block title %}{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/icon.jpg') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="container header-container">
+
+        <div id="branding">
+            <h1>
+                <span class="highlight">Expense Tracker</span>
+            </h1>
+        </div>
+
+        <nav>
+
+            <ul class="nav-links">
+
+                {% if 'username' in session %}
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('add_expense') }}">
+                            Add Transaction
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('statistics') }}">
+                            Statistics
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('history') }}">
+                            History
+                        </a>
+                    </li>
+
+                    <!-- Admin Only -->
+                    {% if session.get('username') == config.get('ADMIN_USERNAME', 'admin') %}
+
+                        <li>
+                            <a href="{{ url_for('admin_users') }}">
+                                All Users
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                    <li>
+                        <a href="{{ url_for('logout') }}">
+                            Logout
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li class="current">
+                        <a href="{{ url_for('index') }}">
+                            Home
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+
+</html>

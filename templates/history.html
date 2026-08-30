@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction History{% endblock %}
+
+{% block content %}
+
+<h2>Transaction History</h2>
+
+{% if transactions %}
+
+<div class="transaction-history">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Details</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for transaction in transactions %}
+
+            <tr>
+                <td>{{ transaction[1] }}</td>
+
+                <td>{{ transaction[2] }}</td>
+
+                <td>{{ transaction[3] }}</td>
+
+                <td>
+                    {% if transaction[3] == 'Other' %}
+                        {{ transaction[4] or 'No details' }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+                <td>
+                    {{ currency }}{{ "%.2f"|format(transaction[5]) }}
+                </td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<p>No transactions found.</p>
+
+{% endif %}
+
+<br>
+
+<a href="{{ url_for('dashboard') }}" class="btn">
+    Back to Dashboard
+</a>
+
+{% endblock %}
